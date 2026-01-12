@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إعادة اختراع الولاعة | Reinvent the Lighter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #fcfcfc;
+            color: #1f2937;
+        }
+        /* Custom Sketch Style Borders */
+        .sketch-border {
+            border: 2px solid #374151;
+            box-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+            transition: all 0.2s ease;
+        }
+        .sketch-border:hover {
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+        .sketch-line {
+            height: 2px;
+            background-color: #374151;
+            border-radius: 2px;
+        }
+        /* Diagram connecting lines */
+        .connector-line {
+            position: absolute;
+            height: 1px;
+            background-color: #374151;
+            z-index: 10;
+        }
+        .connector-line::after {
+            content: '';
+            position: absolute;
+            left: 0; /* Arrow head on left for RTL pointing inwards */
+            top: -3px;
+            width: 0; 
+            height: 0; 
+            border-top: 4px solid transparent;
+            border-bottom: 4px solid transparent; 
+            border-right: 6px solid #374151; 
+        }
+        .handwritten-feel {
+            border-bottom: 2px solid #374151;
+            border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col p-4 md:p-8 max-w-[1600px] mx-auto">
+
+    <!-- Header Section -->
+    <header class="flex flex-col md:flex-row justify-between items-center pb-6 border-b-2 border-gray-700 mb-8 gap-4">
+        <!-- Logo/Title Area -->
+        <div class="text-center md:text-right">
+            <h1 class="text-4xl md:text-6xl font-black text-gray-800 tracking-tighter uppercase relative inline-block">
+                إعادة اختراع <span class="font-light">الولاعة</span>
+                <div class="absolute -bottom-2 w-full h-1 bg-gray-800 rounded-full transform -rotate-1"></div>
+            </h1>
+            <p class="mt-3 text-lg text-gray-600 italic font-medium">من أجزاء بسيطة إلى أفكار مبتكرة</p>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex gap-8 text-lg font-semibold text-gray-700">
+            <a href="#" class="hover:text-black transition">عن الموقع</a>
+            <a href="#" class="hover:text-black transition">المدونة</a>
+            <a href="#" class="hover:text-black transition">اتصل بنا</a>
+        </nav>
+
+        <!-- CTA -->
+        <div>
+            <button class="sketch-border px-6 py-2 bg-white font-bold text-gray-800 hover:bg-gray-50">
+                ابدأ الاستكشاف
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Hero Section -->
+    <main class="flex-grow grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-12">
+        
+        <!-- Diagram Section (Visual Representation) -->
+        <div class="relative h-[500px] w-full flex items-center justify-center order-2 lg:order-1 bg-white/50 rounded-xl border border-dashed border-gray-300">
+            
+            <!-- SVG Illustration of Exploded Lighter -->
+            <svg viewBox="0 0 400 500" class="w-full h-full max-w-md drop-shadow-xl opacity-90" fill="none" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Casing -->
+                <path d="M220 150 h60 a10 10 0 0 1 10 10 v200 a20 20 0 0 1 -20 20 h-60 a20 20 0 0 1 -20 -20 v-200 a10 10 0 0 1 10 -10 z" />
+                <ellipse cx="255" cy="150" rx="35" ry="10" />
+                <circle cx="240" cy="160" r="3" fill="#1f2937" /> <!-- Hole -->
+                
+                <!-- Inner Mechanism (Exploded Left) -->
+                <g transform="translate(-80, 50)">
+                    <!-- Tank Base -->
+                    <path d="M180 200 h60 v80 a10 10 0 0 1 -10 10 h-40 a10 10 0 0 1 -10 -10 v-80 z" />
+                    <path d="M180 200 l10 -10 h40 l10 10" />
+                    <!-- Inner tubes -->
+                    <line x1="200" y1="200" x2="200" y2="270" />
+                    <line x1="220" y1="200" x2="220" y2="270" />
+                    
+                    <!-- Nozzle Area -->
+                    <rect x="205" y="180" width="10" height="20" />
+                    <rect x="200" y="170" width="20" height="10" />
+                </g>
+
+                <!-- Spring (Exploded Top Left) -->
+                <g transform="translate(-60, -20)">
+                    <path d="M190 150 l5 -5 l5 5 l5 -5 l5 5 l5 -5 l5 5 l5 -5" />
+                    <rect x="180" y="145" width="10" height="10" />
+                </g>
+
+                <!-- Spark Wheel & Flint (Top) -->
+                <g transform="translate(-70, -100)">
+                    <path d="M180 120 h40 v30 h-40 z" /> <!-- Housing -->
+                    <path d="M180 120 l10 -10 h20 l10 10" />
+                    <circle cx="200" cy="110" r="15" /> <!-- Wheel -->
+                    <path d="M200 110 m-12 0 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0" stroke-dasharray="2 2" />
+                </g>
+                
+                <!-- Cap/Lever -->
+                <path d="M140 220 c0 -10 10 -20 30 -10 v10 h-30 z" />
+            </svg>
+
+            <!-- Labels (Absolute Positioning) -->
+            <!-- Flint -->
+            <div class="absolute top-[10%] left-[10%] md:left-[20%] flex items-center gap-2">
+                <span class="font-bold text-gray-800 bg-white px-1">حجر القدح (Flint)</span>
+                <div class="w-12 h-[1px] bg-gray-800 relative"><div class="absolute -left-1 -top-[3px] w-0 h-0 border-t-4 border-t-transparent border-b-4 border-b-transparent border-r-[6px] border-r-gray-800"></div></div>
+            </div>
+
+            <!-- Spark Wheel -->
+            <div class="absolute top-[22%] left-[5%] md:left-[15%] flex items-center gap-2">
+                <span class="font-bold text-gray-800 bg-white px-1">عجلة الشرارة</span>
+                <div class="w-16 h-[1px] bg-gray-800 relative"><div class="absolute -left-1 -top-[3px] w-0 h-0 border-t-4 border-t-transparent border-b-4 border-b-transparent border-r-[6px] border-r-gray-800"></div></div>
+            </div>
+
+            <!-- Spring -->
+            <div class="absolute top-[35%] left-[8%] md:left-[18%] flex items-center gap-2">
+                <span class="font-bold text-gray-800 bg-white px-1">الزنبرك (Spring)</span>
+                <div class="w-14 h-[1px] bg-gray-800 relative"><div class="absolute -left-1 -top-[3px] w-0 h-0 border-t-4 border-t-transparent border-b-4 border-b-transparent border-r-[6px] border-r-gray-800"></div></div>
+            </div>
+
+            <!-- Gas Tank -->
+            <div class="absolute top-[55%] left-[2%] md:left-[12%] flex items-center gap-2">
+                <span class="font-bold text-gray-800 bg-white px-1">خزان الغاز</span>
+                <div class="w-20 h-[1px] bg-gray-800 relative"><div class="absolute -left-1 -top-[3px] w-0 h-0 border-t-4 border-t-transparent border-b-4 border-b-transparent border-r-[6px] border-r-gray-800"></div></div>
+            </div>
+
+             <!-- Nozzle -->
+             <div class="absolute top-[70%] left-[6%] md:left-[16%] flex items-center gap-2">
+                <span class="font-bold text-gray-800 bg-white px-1">الفوهة (Nozzle)</span>
+                <div class="w-16 h-[1px] bg-gray-800 relative"><div class="absolute -left-1 -top-[3px] w-0 h-0 border-t-4 border-t-transparent border-b-4 border-b-transparent border-r-[6px] border-r-gray-800"></div></div>
+            </div>
+
+        </div>
+
+        <!-- Hero Text -->
+        <div class="text-center lg:text-right order-1 lg:order-2">
+            <h2 class="text-5xl md:text-7xl font-bold text-gray-800 leading-tight mb-6">
+                استكشف الأجزاء.<br>
+                <span class="relative inline-block">
+                    اكتشف استخدامات
+                    <svg class="absolute w-full h-3 -bottom-1 right-0 text-gray-800" viewBox="0 0 200 9" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.00026 6.99997C52.0003 2.99999 150.003 -3.00002 198.003 4.99998" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+                </span>
+                جديدة.
+            </h2>
+            <p class="text-xl text-gray-600 max-w-lg mx-auto lg:mx-0">
+                قم بتفكيك المعتاد لرؤية غير المألوف. منصتنا تساعدك على تحليل الميكانيكا اليومية وتحويلها إلى اختراعات للمستقبل.
+            </p>
+        </div>
+    </main>
+
+    <!-- Cards Section -->
+    <section class="border-t-2 border-gray-700 pt-8 mb-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+            
+            <!-- Card 1 -->
+            <div class="sketch-border p-6 flex flex-col justify-between h-64 bg-white relative group cursor-pointer">
+                <div>
+                    <h3 class="text-xl font-black uppercase mb-2 border-b-2 border-gray-200 pb-2">تحليل الأجزاء</h3>
+                    <p class="text-gray-500 text-sm italic">تعرف على وظيفة كل مكون بدقة</p>
+                </div>
+                <button class="sketch-border w-full py-2 px-4 flex justify-between items-center text-sm font-bold group-hover:bg-gray-800 group-hover:text-white transition-colors">
+                    اختر جزءاً
+                    <span>&larr;</span>
+                </button>
+                <!-- Corner decor -->
+                <div class="absolute bottom-1 right-1 w-2 h-2 border-r border-b border-gray-400"></div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="sketch-border p-6 flex flex-col justify-between h-64 bg-white relative group cursor-pointer">
+                <div>
+                    <h3 class="text-xl font-black uppercase mb-2 border-b-2 border-gray-200 pb-2">استخدامات بديلة</h3>
+                    <p class="text-gray-500 text-sm italic">تطبيقات إبداعية خارج الصندوق</p>
+                </div>
+                <button class="sketch-border w-full py-2 px-4 flex justify-between items-center text-sm font-bold group-hover:bg-gray-800 group-hover:text-white transition-colors">
+                    شاهد الأفكار
+                    <span>&larr;</span>
+                </button>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="sketch-border p-6 flex flex-col justify-between h-64 bg-gray-50 relative group cursor-pointer">
+                <div>
+                    <h3 class="text-xl font-black uppercase mb-2 border-b-2 border-gray-200 pb-2">مولد أفكار AI</h3>
+                    <p class="text-gray-500 text-sm italic">احصل على مقترحات مبتكرة فورية</p>
+                </div>
+                <button class="sketch-border w-full py-2 px-4 flex justify-between items-center text-sm font-bold group-hover:bg-gray-800 group-hover:text-white transition-colors">
+                    جرب الذكاء الاصطناعي
+                    <span>&larr;</span>
+                </button>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="sketch-border p-6 flex flex-col justify-between h-64 bg-white relative group cursor-pointer">
+                <div>
+                    <h3 class="text-xl font-black uppercase mb-2 border-b-2 border-gray-200 pb-2">كيف تعمل</h3>
+                    <p class="text-gray-500 text-sm italic">المبادئ الفيزيائية والميكانيكا</p>
+                </div>
+                <button class="sketch-border w-full py-2 px-4 flex justify-between items-center text-sm font-bold group-hover:bg-gray-800 group-hover:text-white transition-colors">
+                    اعرف المزيد
+                    <span>&larr;</span>
+                </button>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="sketch-border p-6 flex flex-col justify-between h-64 bg-white relative group cursor-pointer">
+                <div>
+                    <h3 class="text-xl font-black uppercase mb-2 border-b-2 border-gray-200 pb-2">مشاريع المستخدمين</h3>
+                    <p class="text-gray-500 text-sm italic">اختراعات ونماذج من المجتمع</p>
+                </div>
+                <button class="sketch-border w-full py-2 px-4 flex justify-between items-center text-sm font-bold group-hover:bg-gray-800 group-hover:text-white transition-colors">
+                    عرض المشاريع
+                    <span>&larr;</span>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer / Inspiration Section -->
+    <footer class="mt-auto">
+        <div class="flex items-center gap-4 mb-4">
+            <span class="h-[2px] w-8 bg-gray-800"></span>
+            <h4 class="text-xl font-bold italic text-gray-800">إلهام</h4>
+            <span class="h-[1px] flex-grow bg-gray-300"></span>
+        </div>
+
+        <div class="flex flex-col md:flex-row justify-between items-end gap-8 pb-8">
+            <div class="relative">
+                <p class="text-3xl md:text-4xl text-gray-700 font-serif italic">
+                    "كل جزء يحمل إمكانات <span class="handwritten-feel pb-1">جديدة</span>."
+                </p>
+                <div class="w-full h-2 bg-gray-100 mt-2 rounded-full overflow-hidden">
+                     <div class="w-1/3 h-full bg-gray-800"></div>
+                </div>
+            </div>
+
+            <div class="flex gap-4">
+                <button class="sketch-border px-6 py-3 bg-white flex items-center gap-3 font-bold hover:bg-gray-50 text-lg">
+                    <!-- Hand Icon SVG -->
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11"></path></svg>
+                    استكشف الأجزاء
+                    <span>&larr;</span>
+                </button>
+                
+                <button class="sketch-border px-6 py-3 bg-gray-50 flex items-center gap-3 font-bold hover:bg-gray-200 text-lg">
+                    <!-- Bulb Icon SVG -->
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                    أفكار الذكاء الاصطناعي
+                    <span>&larr;</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
